@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retaje Ibrahem — Medical Sciences | Dalhousie University</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F4EE;
+    --warm-white: #FDFCF9;
+    --ink: #1A1714;
+    --ink-muted: #5C5752;
+    --ink-light: #9C9690;
+    --accent: #8B4A2F;
+    --accent-light: #C4785A;
+    --accent-pale: #F2E8E3;
+    --teal: #2A6B6B;
+    --teal-light: #E3EEEE;
+    --border: rgba(26,23,20,0.1);
+    --border-strong: rgba(26,23,20,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,252,249,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 60px;
+  }
+  .hero-left {
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 6vw 80px 8vw;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 32px; height: 1px; background: var(--accent);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.08;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-bottom: 32px;
+    line-height: 1.4;
+  }
+  .hero-desc {
+    font-size: 15px; line-height: 1.8;
+    color: var(--ink-muted);
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 13px 28px; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #7A3F27; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid var(--border-strong); color: var(--ink-muted);
+    padding: 12px 28px; font-size: 13px; font-weight: 400;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right {
+    background: var(--warm-white);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 80px 6vw 0 4vw;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--border);
+    border: 0.5px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .stat-card {
+    background: var(--warm-white);
+    padding: 28px 24px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 600; color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px; font-weight: 400; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-light);
+  }
+  .hero-award {
+    background: var(--accent-pale);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    margin-bottom: 40px;
+  }
+  .hero-award-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .hero-award-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-style: italic; color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 8vw; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 1px; background: var(--accent);
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 600; line-height: 1.15;
+    color: var(--ink); margin-bottom: 48px;
+  }
+
+  /* RESEARCH */
+  .research { background: var(--cream); }
+  .research-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px; background: var(--border-strong);
+    border: 0.5px solid var(--border-strong);
+  }
+  .research-card {
+    background: var(--cream);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+  .research-card:hover { background: #EEE9E1; }
+  .research-dept {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .research-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px; font-weight: 600; color: var(--ink);
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .research-supervisor {
+    font-size: 13px; color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+  .research-desc {
+    font-size: 14px; color: var(--ink-muted);
+    line-height: 1.7;
+  }
+  .research-date {
+    font-size: 12px; color: var(--ink-light);
+    margin-top: 16px; letter-spacing: 0.04em;
+  }
+
+  /* LEADERSHIP */
+  .leadership-list { display: flex; flex-direction: column; gap: 0; }
+  .leadership-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 40px; align-items: start;
+    padding: 36px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .leadership-item:first-child { border-top: 0.5px solid var(--border); }
+  .leadership-date {
+    font-size: 12px; color: var(--ink-light);
+    letter-spacing: 0.06em; padding-top: 4px;
+    text-transform: uppercase;
+  }
+  .leadership-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600; color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .leadership-org {
+    font-size: 13px; color: var(--accent); font-weight: 500;
+    margin-bottom: 12px; letter-spacing: 0.03em;
+  }
+  .leadership-desc {
+    font-size: 14px; color: var(--ink-muted); line-height: 1.7;
+  }
+
+  /* AWARDS */
+  .awards { background: var(--ink); color: var(--cream); }
+  .awards .section-label { color: var(--accent-light); }
+  .awards .section-label::before { background: var(--accent-light); }
+  .awards .section-heading { color: var(--cream); }
+  .awards-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .award-card {
+    border: 0.5px solid rgba(247,244,238,0.15);
+    padding: 32px 28px;
+    transition: border-color 0.2s;
+  }
+  .award-card:hover { border-color: rgba(196,120,90,0.5); }
+  .award-icon {
+    width: 36px; height: 36px; background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; font-size: 16px;
+  }
+  .award-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--cream); margin-bottom: 8px; line-height: 1.3;
+  }
+  .award-desc {
+    font-size: 13px; color: rgba(247,244,238,0.6); line-height: 1.6;
+  }
+  .award-year {
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent-light);
+    margin-top: 16px;
+  }
+
+  /* SKILLS */
+  .skills-wrap {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 80px;
+  }
+  .skills-intro {
+    font-size: 15px; color: var(--ink-muted); line-height: 1.8;
+  }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+  .skill-tag {
+    background: var(--accent-pale);
+    color: var(--accent);
+    border: 0.5px solid rgba(139,74,47,0.2);
+    padding: 8px 18px; font-size: 13px; font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+  .skill-tag.science {
+    background: var(--teal-light); color: var(--teal);
+    border-color: rgba(42,107,107,0.2);
+  }
+  .skill-tag.neutral {
+    background: var(--cream); color: var(--ink-muted);
+    border-color: var(--border-strong);
+  }
+
+  /* CONTACT */
+  .contact { background: var(--accent-pale); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .contact-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 600;
+    line-height: 1.1; color: var(--ink); margin-bottom: 24px;
+  }
+  .contact-heading em { font-style: italic; color: var(--accent); }
+  .contact-sub {
+    font-size: 15px; color: var(--ink-muted); line-height: 1.8; margin-bottom: 36px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 14px; color: var(--ink-muted);
+    text-decoration: none; padding: 16px 20px;
+    background: rgba(255,255,255,0.7);
+    border: 0.5px solid var(--border);
+    transition: all 0.2s;
+  }
+  .contact-link:hover {
+    background: white; color: var(--accent);
+    border-color: rgba(139,74,47,0.3);
+    transform: translateX(4px);
+  }
+  .contact-link-icon {
+    width: 32px; height: 32px; background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-link-icon svg { width: 14px; height: 14px; fill: white; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(247,244,238,0.4);
+    padding: 32px 8vw;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  footer a {
+    color: rgba(247,244,238,0.4); text-decoration: none;
+    transition: color 0.2s;
+  }
+  footer a:hover { color: var(--accent-light); }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { padding: 40px 6vw; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .leadership-item { grid-template-columns: 1fr; gap: 8px; }
+    .skills-wrap { grid-template-columns: 1fr; gap: 32px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    nav { padding: 0 4vw; }
+    .nav-links { display: none; }
+    section { padding: 64px 5vw; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Retaje Ibrahem</a>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Dalhousie University</div>
+    <h1 class="hero-name">Retaje<br><em>Ibrahem</em></h1>
+    <p class="hero-title">Bachelor of Science, Medical Sciences</p>
+    <p class="hero-desc">
+      A research-driven undergraduate scientist at Dalhousie University with a passion for biomedical research, community outreach, and science communication. Dean's List scholar, award-winning leader, and co-founder of student initiatives advancing equity in STEM.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#research" class="btn-outline">View Research</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-award">
+      <div class="hero-award-label">&#9733; DSU Rising Star Award 2026</div>
+      <div class="hero-award-text">1 of 3 students recognized for exceptional leadership, initiative &amp; creativity at the 15th Annual Dalhousie Impact Awards.</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">3.7+</div>
+        <div class="stat-label">Dean's List GPA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Research Labs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">40</div>
+        <div class="stat-label">Student Leaders Cohort</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2024</div>
+        <div class="stat-label">BSc, In Progress</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="research">
+  <div class="section-label">Academic Work</div>
+  <h2 class="section-heading">Research Experience</h2>
+  <div class="research-grid">
+
+    <div class="research-card reveal">
+      <div class="research-dept">Biomedical Engineering</div>
+      <div class="research-title">Injectable Lubricating Hydrogels for Osteoarthritis</div>
+      <div class="research-supervisor">Dr. Vahid Adibnia — Adib Lab</div>
+      <div class="research-desc">Supported research on biosourced polymer-based hydrogels to improve joint biolubrication and protect cartilage from degradation. Developed skills in interdisciplinary research and scientific communication.</div>
+      <div class="research-date">January 2026 — Present</div>
+    </div>
+
+    <div class="research-card reveal">
+      <div class="research-dept">Biology</div>
+      <div class="research-title">miR-101 Gene Regulation — RT-qPCR Analysis</div>
+      <div class="research-supervisor">Dr. Debra Grantham &amp; Dr. Andrew Schofield</div>
+      <div class="research-desc">Synthesized and analyzed RT-qPCR data across 14 lab sections to evaluate candidate gene regulation by miR-101. Selected to present collective findings to a large academic audience.</div>
+      <div class="research-date">April 2026</div>
+    </div>
+
+    <div class="research-card reveal">
+      <div class="research-dept">Chemistry</div>
+      <div class="research-title">Materials Chemistry Research</div>
+      <div class="research-supervisor">Dr. Mark Obrovac — Obrovac Lab</div>
+      <div class="research-desc">Assisted with experimental preparation, materials handling, and general laboratory operations. Built experience in research methodology, documentation, and teamwork in an academic chemistry setting.</div>
+      <div class="research-date">January 2026 — February 2026</div>
+    </div>
+
+    <div class="research-card reveal">
+      <div class="research-dept">Neuroscience</div>
+      <div class="research-title">Motor Control &amp; Neuroscience Journal Club</div>
+      <div class="research-supervisor">Dr. Kevin LeBlanc — Cognitive and Motor Performance Lab</div>
+      <div class="research-desc">Participated in journal clubs analyzing motor control research. Engaged in critical discussions on study design, methodologies, and findings in emerging neuroscience topics.</div>
+      <div class="research-date">January 2025 — March 2025</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="section-label">Community &amp; Campus</div>
+  <h2 class="section-heading">Leadership &amp; Involvement</h2>
+  <div class="leadership-list">
+
+    <div class="leadership-item reveal">
+      <div class="leadership-date">Sept 2025 — Present</div>
+      <div>
+        <div class="leadership-role">Co-Founder &amp; Senior Outreach Director</div>
+        <div class="leadership-org">Dalhousie Arab Society</div>
+        <div class="leadership-desc">Co-founded a student-led organization fostering cultural connection and representation on campus. Organized the inaugural Dalhousie Arab Mixer, welcoming ~70 student attendees. Built partnerships with student groups and community organizations.</div>
+      </div>
+    </div>
+
+    <div class="leadership-item reveal">
+      <div class="leadership-date">June 2025 — April 2026</div>
+      <div>
+        <div class="leadership-role">Leadership in Practice — Tier 2</div>
+        <div class="leadership-org">Student Leadership Academy, Dalhousie University</div>
+        <div class="leadership-desc">Selected as 1 of 40 students for a competitive leadership development program. Led projects promoting equity, social responsibility, and community impact across campus and community settings.</div>
+      </div>
+    </div>
+
+    <div class="leadership-item reveal">
+      <div class="leadership-date">Dec 2025 — Present</div>
+      <div>
+        <div class="leadership-role">Outreach Participant — Microbial Diversity</div>
+        <div class="leadership-org">MOSOM (Microbial Observatory Science Outreach Module)</div>
+        <div class="leadership-desc">Co-developed a microbial diversity research project exploring environmental racism and community health. Delivered inquiry-based science workshops for high school students in partnership with MAP Mentorship.</div>
+      </div>
+    </div>
+
+    <div class="leadership-item reveal">
+      <div class="leadership-date">Nov 2025</div>
+      <div>
+        <div class="leadership-role">Panel Moderator — Health Industry Panel</div>
+        <div class="leadership-org">Faculty of Science, Dalhousie University</div>
+        <div class="leadership-desc">Selected among all Faculty of Science students to moderate a panel of 4 industry professionals. Guided discussion on health industry topics while facilitating meaningful dialogue between panelists and students.</div>
+      </div>
+    </div>
+
+    <div class="leadership-item reveal">
+      <div class="leadership-date">Sept–Nov 2025</div>
+      <div>
+        <div class="leadership-role">Co-Founder — Paradise Silver 925</div>
+        <div class="leadership-org">Campus2Market 2025, Dal Innovates</div>
+        <div class="leadership-desc">Selected as 1 of 30 participants through a competitive application. Co-founded a silver jewelry venture and developed its concept using entrepreneurial and market validation strategies.</div>
+      </div>
+    </div>
+
+    <div class="leadership-item reveal">
+      <div class="leadership-date">Sept 2024 — Present</div>
+      <div>
+        <div class="leadership-role">Science Outreach Volunteer &amp; Competition Judge</div>
+        <div class="leadership-org">Let's Talk Science, Dalhousie University</div>
+        <div class="leadership-desc">Delivered science outreach activities to K–12 students in Halifax schools. Serves annually as a judge for a large-scale STEM competition, evaluating Grades 6–8 teams in quiz-based and engineering design challenges.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards" class="awards">
+  <div class="section-label">Recognition</div>
+  <h2 class="section-heading">Awards &amp; Scholarships</h2>
+  <div class="awards-grid">
+
+    <div class="award-card reveal">
+      <div class="award-icon">&#9733;</div>
+      <div class="award-title">DSU Rising Star Award</div>
+      <div class="award-desc">Recognized as 1 of 3 students for exceptional leadership, initiative, and creativity in advancing Dalhousie initiatives and strengthening campus and community engagement.</div>
+      <div class="award-year">15th Annual Dalhousie Impact Awards · 2026</div>
+    </div>
+
+    <div class="award-card reveal">
+      <div class="award-icon">&#9670;</div>
+      <div class="award-title">Dean's List — Ongoing</div>
+      <div class="award-desc">Consistently achieved a term GPA of 3.70 or higher in full-time studies since beginning the BSc Medical Sciences program.</div>
+      <div class="award-year">Dalhousie University · 2024 — Present</div>
+    </div>
+
+    <div class="award-card reveal">
+      <div class="award-icon">&#9632;</div>
+      <div class="award-title">In-Course Scholarship</div>
+      <div class="award-desc">Awarded to high-achieving students based on academic excellence and Dean's List standing with a GPA of 3.7 or higher.</div>
+      <div class="award-year">Dalhousie University · 2025</div>
+    </div>
+
+    <div class="award-card reveal">
+      <div class="award-icon">&#9650;</div>
+      <div class="award-title">Science Scholars &amp; Leaders Program</div>
+      <div class="award-desc">Selected as a Dalhousie Science Scholar for demonstrated excellence in science, leadership potential, and commitment to STEM engagement.</div>
+      <div class="award-year">DSSLP · 2024 — 2026</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-heading">Skills &amp; Expertise</h2>
+  <div class="skills-wrap">
+    <div class="skills-intro">
+      <p>A multidisciplinary skill set built across laboratory science, student governance, community outreach, and academic research — spanning technical training to strategic leadership.</p>
+      <br>
+      <p style="font-size:13px; color: var(--ink-light);">Certifications include: Laboratory Safety, Chemical Spill Response, Fire Safety, Respiratory Protection, CPR/AED, WHMIS, and the Be There Certificate.</p>
+    </div>
+    <div class="skills-tags reveal">
+      <span class="skill-tag science">RT-qPCR &amp; Gene Expression</span>
+      <span class="skill-tag science">Polymer Hydrogel Synthesis</span>
+      <span class="skill-tag science">Materials Chemistry</span>
+      <span class="skill-tag science">Laboratory Safety Protocols</span>
+      <span class="skill-tag science">Scientific Communication</span>
+      <span class="skill-tag">Public Speaking &amp; Advocacy</span>
+      <span class="skill-tag">Event Planning &amp; Coordination</span>
+      <span class="skill-tag">Team Leadership</span>
+      <span class="skill-tag">Community Outreach</span>
+      <span class="skill-tag">Equity &amp; Inclusion</span>
+      <span class="skill-tag neutral">Entrepreneurship</span>
+      <span class="skill-tag neutral">Student Governance</span>
+      <span class="skill-tag neutral">Academic Mentorship</span>
+      <span class="skill-tag neutral">Project Management</span>
+      <span class="skill-tag neutral">Time Management</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Let's Connect</div>
+      <h2 class="contact-heading">Open to <em>research, opportunities</em> &amp; collaboration</h2>
+      <p class="contact-sub">Whether you're interested in connecting about biomedical research, STEM outreach, or student leadership — I'd love to hear from you.</p>
+      <a href="mailto:rt649797@dal.ca" class="btn-primary">Send an Email</a>
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:rt649797@dal.ca" class="contact-link">
+        <div class="contact-link-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        rt649797@dal.ca
+      </a>
+      <a href="tel:+19024495109" class="contact-link">
+        <div class="contact-link-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        +1 (902) 449-5109
+      </a>
+      <a href="https://www.linkedin.com/in/retaje-ibrahem-0b08aa334" target="_blank" class="contact-link">
+        <div class="contact-link-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </div>
+        LinkedIn Profile
+      </a>
+      <div class="contact-link" style="cursor: default;">
+        <div class="contact-link-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        Halifax, Nova Scotia, Canada
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Retaje Ibrahem</span>
+  <span>BSc Medical Sciences · Dalhousie University</span>
+  <a href="mailto:rt649797@dal.ca">rt649797@dal.ca</a>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
